@@ -330,58 +330,6 @@ function initParallaxEffects() {
             shape.style.transform = `translateY(${yPos}px)`;
         });
     });
-
-    // Mouse move parallax for hero devices
-    // Targets the actual Figma-layout device classes
-    const heroSection = document.querySelector('.hero');
-    const heroDevices = document.querySelectorAll('.hero-device-phone, .hero-device-desktop, .hero-device-tablet');
-
-    if (heroSection && heroDevices.length > 0) {
-        // Store each device's original CSS transform so we can layer parallax on top
-        const deviceBaseTransforms = [];
-        heroDevices.forEach(device => {
-            const computed = window.getComputedStyle(device);
-            deviceBaseTransforms.push(computed.transform === 'none' ? '' : computed.transform);
-        });
-
-        // Intensity per device: phone gets most, desktop least, tablet medium
-        const intensities = [15, 5, 10];
-
-        heroSection.addEventListener('mousemove', throttle((e) => {
-            const { clientX, clientY } = e;
-            const rect = heroSection.getBoundingClientRect();
-
-            // Normalised mouse position: -0.5 to 0.5
-            const xNorm = (clientX - rect.left) / rect.width - 0.5;
-            const yNorm = (clientY - rect.top) / rect.height - 0.5;
-
-            heroDevices.forEach((device, index) => {
-                const intensity = intensities[index] || 8;
-                const translateX = xNorm * intensity;
-                const translateY = yNorm * intensity;
-
-                // Layer subtle translate on top of existing transform
-                device.style.transform =
-                    device.classList.contains('visible')
-                        ? `translateX(${translateX}px) translateY(${translateY}px)` +
-                          (device.classList.contains('hero-device-phone') ? ' rotate(-7.01deg)' : '')
-                        : '';
-                device.style.transition = 'transform 0.15s ease-out';
-            });
-        }, 16));
-
-        heroSection.addEventListener('mouseleave', () => {
-            heroDevices.forEach(device => {
-                // Reset to CSS-defined transform
-                device.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
-                if (device.classList.contains('hero-device-phone')) {
-                    device.style.transform = 'translateX(0) rotate(-7.01deg)';
-                } else {
-                    device.style.transform = '';
-                }
-            });
-        });
-    }
 }
 
 /* ========================================
@@ -851,7 +799,7 @@ function throttle(func, limit = 100) {
    Temporarily makes each word static/visible,
    measures offsetWidth, adds proportional buffer.
    ---------------------------------------- */
-function measureWordWidths(words) {
+function measureWordWidths(words, buffer) {
     const widths = [];
     words.forEach(word => {
         word.style.position = 'static';
@@ -861,7 +809,7 @@ function measureWordWidths(words) {
         word.style.transform = 'none';
         // Proportional buffer (8% of width, min 8px) scales with font size
         const raw = word.offsetWidth;
-        widths.push(raw + Math.max(8, Math.ceil(raw * 0.08)));
+        widths.push(raw + (buffer === undefined ? Math.max(8, Math.ceil(raw * 0.08)) : buffer));
         word.style.position = '';
         word.style.visibility = '';
         word.style.display = '';
@@ -969,6 +917,7 @@ function initRotatingWords() {
 function initSplashIntro(splashEl) {
     const splashWrapper = splashEl.querySelector('.splash-rotating-wrapper');
     const splashWords = splashEl.querySelectorAll('.splash-word');
+    const splashSides = splashEl.querySelectorAll('.splash-side');
     if (!splashWrapper || splashWords.length === 0) return;
 
     const contentWrapper = document.querySelector('.hero-content-wrapper');
@@ -1004,21 +953,20 @@ function initSplashIntro(splashEl) {
     }
 
     // Measure splash word widths (will re-measure after fonts load and on resize)
-    let splashWidths = measureWordWidths(splashWords);
+    let splashWidths = measureWordWidths(splashWords, 2);
 
     function applySplashWidth() {
         splashWrapper.style.width = splashWidths[splashIndex] + 'px';
     }
 
     applySplashWidth();
-    splashWrapper.style.transition = 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
 
     // Re-measure on viewport resize (debounced)
     let splashResizeTimer;
     window.addEventListener('resize', function() {
         clearTimeout(splashResizeTimer);
         splashResizeTimer = setTimeout(() => {
-            splashWidths = measureWordWidths(splashWords);
+            splashWidths = measureWordWidths(splashWords, 2);
             applySplashWidth();
         }, 150);
     });
@@ -1032,8 +980,19 @@ function initSplashIntro(splashEl) {
 
         const next = splashWords[nextIndex];
 
-        // Animate wrapper width
+        // Resize the gap in one step, then glide the words around it to their new
+        // places. Animating the width re-lays out the line every frame, which shakes.
+        const before = Array.from(splashSides, side => side.getBoundingClientRect().left);
         splashWrapper.style.width = splashWidths[nextIndex] + 'px';
+        splashSides.forEach((side, i) => {
+            const shift = before[i] - side.getBoundingClientRect().left;
+            if (shift && side.animate) {
+                side.animate(
+                    [{ transform: 'translateX(' + shift + 'px)' }, { transform: 'translateX(0)' }],
+                    { duration: 500, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+                );
+            }
+        });
 
         // Current exits up
         current.classList.remove('active');
@@ -1085,7 +1044,7 @@ function initSplashIntro(splashEl) {
     // A 2s safety timeout ensures the splash never hangs if fonts fail to load.
     function startSplashRotation() {
         // Re-measure now that Axiforma is painted (widths differ from fallback)
-        splashWidths = measureWordWidths(splashWords);
+        splashWidths = measureWordWidths(splashWords, 2);
         applySplashWidth();
 
         // Reveal splash words (CSS hides them until this class is present)

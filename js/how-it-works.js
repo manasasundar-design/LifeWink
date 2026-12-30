@@ -1,17 +1,5 @@
-/* How it Works page (how-it-works.html only)
-   On phones and tablets each AI flow is a swipe strip; it is
-   keyboard-scrollable (tabindex) only while it actually scrolls. */
+/* How it Works page (how-it-works.html only) */
 (function () {
-    var strips = document.querySelectorAll('.sb-steps');
-    function syncStripFocus() {
-        strips.forEach(function (ol) {
-            if (ol.scrollWidth > ol.clientWidth + 2) ol.setAttribute('tabindex', '0');
-            else ol.removeAttribute('tabindex');
-        });
-    }
-    syncStripFocus();
-    window.addEventListener('resize', syncStripFocus);
-
     var mqCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     /* Hero section links (#classic, #ai, #delivery). The site script smooth-scrolls them;
