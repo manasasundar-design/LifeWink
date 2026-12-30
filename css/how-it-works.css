@@ -1,0 +1,676 @@
+/* ==========================================================
+   How it Works page (Storyboard, simplified)
+   A centred hero with three section links, the Classic cards,
+   two AI flows of three screens, and Delivery in rich
+   blue with both Recipient phones together.
+   Loaded after styles.css, on how-it-works.html only. Page-scoped:
+   every rule hangs off .sb-body, .hx-page or an sb- or hx- class.
+   ========================================================== */
+
+.sb-body {
+    --sb-blue: #0169EB;
+    --sb-navy: #0A1F44;
+    --sb-tint: #EAF2FE;
+    --sb-card: #F5F9FF;
+    --sb-card-line: #DCE8FA;
+    --sb-pad: 24px;             /* container side padding, as the site's .container */
+    background: #FFFFFF;
+    color: var(--sb-navy);
+}
+
+.sb-body ::selection { background: var(--sb-blue); color: #FFFFFF; }
+.hx-hero ::selection,
+.sb-chapter--c ::selection { background: #FFFFFF; color: var(--sb-blue); }
+
+/* Content stays visible without JS (the site's reveal class starts hidden) */
+html:not(.js) .sb-body .fade-in-up { opacity: 1; transform: none; }
+
+/* the site's own container width, centred */
+.sb-container {
+    width: 100%;
+    max-width: var(--container-max, 1280px);
+    margin: 0 auto;
+    padding: 0 var(--sb-pad);
+}
+
+/* ==========================================================
+   CHAPTERS (shared)
+   ========================================================== */
+.sb-chapter {
+    scroll-margin-top: 64px;
+    padding-bottom: clamp(88px, 10vw, 136px);
+}
+
+.sb-chapter--a { background: #FFFFFF; }
+.sb-chapter--b { background: var(--sb-tint); }
+.sb-chapter--c { background: var(--sb-blue); color: #FFFFFF; }
+
+.sb-head {
+    text-align: center;
+    padding-top: clamp(88px, 9vw, 128px);
+    margin-bottom: clamp(48px, 5vw, 72px);
+}
+
+/* small icon above each section label */
+.sb-head-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--sb-blue);
+    color: #FFFFFF;
+}
+
+.sb-chapter--c .sb-head-icon { background: #FFFFFF; color: var(--sb-blue); }
+
+.sb-label {
+    font-size: clamp(1.375rem, 2.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sb-blue);
+    max-width: 30ch;
+    margin: 0 auto;
+    text-wrap: balance;
+}
+
+.sb-intro {
+    font-size: clamp(1.375rem, 2.4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--sb-navy);
+    max-width: 30ch;
+    margin: 20px auto 0;
+    text-wrap: balance;
+}
+
+.sb-chapter--c .sb-label { color: #FFFFFF; }
+
+.sb-intro--payoff {
+    font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    max-width: 27ch;
+    margin-top: 28px;
+}
+
+/* ==========================================================
+   SECTION A (agreed: one wide card per caption, three phones)
+   ========================================================== */
+.sb-classic-grid {
+    gap: 40px;
+    max-width: none;
+}
+
+.sb-classic-card.classic-rect-card {
+    background: var(--sb-card);
+    border: 1px solid var(--sb-card-line);
+    box-shadow: 0 4px 18px rgba(1, 105, 235, 0.06);
+    border-radius: 24px;
+    padding: 44px 48px 40px;
+    opacity: 1;
+    transform: none;
+}
+
+.sb-classic-images.classic-rect-images {
+    list-style: none;
+    margin: 0 auto 32px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 248px));
+    justify-content: center;
+    align-items: start;
+    gap: 32px;
+}
+
+.sb-classic-images li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.sb-classic-images.classic-rect-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    filter: drop-shadow(0 6px 10px rgba(10, 31, 68, 0.14));
+}
+
+.sb-classic-card .classic-rect-text { padding: 0; }
+
+.sb-classic-card .classic-rect-title {
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--sb-navy);
+    margin-bottom: 10px;
+}
+
+.sb-classic-card .classic-rect-desc {
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    line-height: 1.6;
+    color: var(--sb-navy);
+    max-width: 60ch;
+    margin: 0 auto;
+}
+
+/* ==========================================================
+   SECTION B: two AI flows, caption beside three screens
+   ========================================================== */
+.sb-row {
+    --sb-tw: 380px;   /* caption column */
+    --sb-g: 40px;     /* gap between screens */
+    display: grid;
+    grid-template-columns: var(--sb-tw) minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: center;
+}
+
+.sb-row + .sb-row { margin-top: clamp(96px, 9vw, 136px); }
+
+.sb-row--flip { grid-template-columns: minmax(0, 1fr) var(--sb-tw); }
+.sb-row--flip .sb-row-text { grid-column: 2; grid-row: 1; }
+.sb-row--flip .sb-rail { grid-column: 1; grid-row: 1; }
+
+.sb-row-title {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--sb-navy);
+    text-wrap: balance;
+}
+
+.sb-row-desc {
+    margin-top: 16px;
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    line-height: 1.62;
+    color: var(--sb-navy);
+    max-width: 62ch;
+}
+
+.sb-rail { min-width: 0; }
+
+.sb-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sb-g);
+    align-items: start;
+}
+
+.sb-steps:focus-visible {
+    outline: 3px solid var(--sb-blue);
+    outline-offset: 8px;
+    border-radius: 8px;
+}
+
+.sb-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.sb-step img {
+    display: block;
+    width: 100%;
+    max-width: 270px;
+    height: auto;
+    filter: drop-shadow(0 8px 12px rgba(10, 31, 68, 0.16));
+}
+
+/* ==========================================================
+   SECTION C: Delivery, both Recipient phones together
+   ========================================================== */
+.sb-arrive {
+    --sb-pw: 290px;   /* Recipient phone width */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+}
+
+.sb-arrive-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--sb-pw);
+    column-gap: 36px;
+    align-items: center;
+}
+
+.sb-arrive-item--c1 .sb-arrive-phone { grid-column: 2; grid-row: 1; }
+.sb-arrive-item--c1 .sb-arrive-text { grid-column: 1; grid-row: 1; text-align: right; }
+.sb-arrive-item--c2 { grid-template-columns: var(--sb-pw) minmax(0, 1fr); }
+
+.sb-arrive-phone {
+    margin: 0;
+    width: var(--sb-pw);
+    max-width: 100%;
+    justify-self: center;
+}
+
+.sb-arrive-phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    filter: drop-shadow(0 10px 14px rgba(0, 24, 72, 0.32));
+}
+
+/* the AI Chat file has a slimmer frame (1945x4096): match its height to the Classic phone */
+.sb-arrive-phone--tall img { width: 98.15%; }
+
+.sb-arrive-title {
+    font-size: clamp(1.375rem, 1.75vw, 1.5625rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    text-wrap: balance;
+}
+
+.sb-arrive-desc {
+    margin-top: 14px;
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    line-height: 1.6;
+    color: #FFFFFF;
+}
+
+/* ==========================================================
+   1199 and below: caption above, screens in a row
+   ========================================================== */
+@media (max-width: 1199px) {
+    .sb-row,
+    .sb-row--flip {
+        display: block;
+        --sb-g: 32px;
+    }
+    .sb-row-text {
+        padding-top: 0;
+        margin-bottom: 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 40px;
+        align-items: start;
+    }
+    .sb-row-desc { margin-top: 0; }
+    .sb-step img { max-width: 260px; }
+
+    .sb-arrive { --sb-pw: 280px; }
+    .sb-arrive-item,
+    .sb-arrive-item--c2 {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        align-content: start;
+        row-gap: 32px;
+    }
+    .sb-arrive-item--c1 .sb-arrive-phone,
+    .sb-arrive-item--c1 .sb-arrive-text { grid-column: 1; grid-row: auto; }
+    .sb-arrive-text { max-width: 30rem; margin: 0 auto; text-align: center; }
+    .sb-arrive-item--c1 .sb-arrive-text { text-align: center; }
+}
+
+/* ==========================================================
+   860 and below: AI flows become swipe strips
+   ========================================================== */
+@media (max-width: 860px) {
+    .sb-head-icon { width: 40px; height: 40px; margin-bottom: 16px; }
+    .sb-head-icon svg { width: 19px; height: 19px; }
+
+    .sb-row-text { display: block; margin-bottom: 28px; }
+    .sb-row-desc { margin-top: 12px; }
+
+    .sb-row { --sb-g: 16px; }
+
+    /* the strip runs to the screen edge (also when the container is narrower than the screen) */
+    .sb-rail { margin-right: calc(50% - 50vw); }
+
+    .sb-steps {
+        display: flex;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        padding: 0 var(--sb-pad) 14px 0;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(1, 105, 235, 0.45) transparent;
+    }
+    .sb-steps::-webkit-scrollbar { height: 6px; }
+    .sb-steps::-webkit-scrollbar-thumb { background: rgba(1, 105, 235, 0.45); border-radius: 3px; }
+    .sb-steps:focus-visible { outline-offset: 2px; }
+
+    .sb-step {
+        flex: 0 0 min(260px, 74%);
+        align-items: flex-start;
+        gap: 14px;
+        scroll-snap-align: start;
+    }
+    .sb-step img { max-width: none; }
+
+
+    .sb-classic-card.classic-rect-card { padding: 28px 20px 28px; }
+    .sb-classic-images.classic-rect-images { gap: 14px; margin-bottom: 24px; }
+    .sb-classic-images li { gap: 10px; }
+}
+
+/* ==========================================================
+   Hero links and Delivery on narrow screens
+   ========================================================== */
+@media (max-width: 699px) {
+    /* Delivery: one Recipient phone after the other */
+    .sb-arrive {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 64px;
+        --sb-pw: min(272px, 100%);
+    }
+}
+
+@media (max-width: 600px) {
+    .sb-body { --sb-pad: 16px; }
+    .sb-classic-card.classic-rect-card { padding: 22px 14px 24px; border-radius: 20px; }
+    .sb-classic-images.classic-rect-images { gap: 10px; }
+}
+
+/* ---------- Reduced motion: no hover fades, no smooth scroll ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sb-body .fade-in-up { opacity: 1; transform: none; transition: none; }
+}
+
+.sb-nowrap { white-space: nowrap; }
+
+/* Thin divider between Delivery and the closing section (both sit on blue) */
+.sb-chapter--c { padding-bottom: 0; }
+.sb-chapter--c .sb-arrive {
+    padding-bottom: clamp(88px, 10vw, 136px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+/* Thin divider between the two AI captions */
+.sb-row + .sb-row {
+    margin-top: clamp(56px, 6vw, 88px);
+    padding-top: clamp(56px, 6vw, 88px);
+    border-top: 1px solid rgba(1, 105, 235, 0.22);
+}
+
+
+/* ==========================================================
+   Hero: centred title, line and button; a divider, then three links
+   ========================================================== */
+.hx-page {
+    --hx-blue: #0169EB;
+}
+.hx-hero :focus-visible,
+.sb-chapter--c :focus-visible {
+    outline-color: #FFFFFF;
+}
+
+.hx-hero {
+    background: var(--hx-blue) url("../images/wave-background.webp") center / cover no-repeat;
+    color: #FFFFFF;
+    text-align: center;
+    padding: calc(72px + clamp(48px, 8vh, 96px)) 24px clamp(40px, 6vh, 64px);
+}
+
+.hx-hero-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.hx-title {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+}
+
+.hx-line {
+    font-size: clamp(1.125rem, 1.55vw, 1.4375rem);
+    line-height: 1.55;
+    color: #FFFFFF;
+    max-width: 50rem;
+    margin: 0 auto 36px;
+    text-wrap: balance;
+}
+
+.hx-page .hx-cta {
+    font-size: 1.0625rem;
+    padding: 16px 32px 14px;
+}
+
+.hx-jump {
+    margin: clamp(44px, 7vh, 72px) auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.hx-jump-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 24px;
+}
+
+@media (min-width: 1200px) {
+    .hx-hero-inner {
+        max-width: 1240px;
+    }
+    .hx-jump-list {
+        display: flex;
+        justify-content: center;
+        gap: 12px 28px;
+    }
+    .hx-jump-label {
+        white-space: nowrap;
+    }
+}
+
+.hx-jump-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    transition: background-color 0.2s ease;
+}
+
+.hx-jump-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.hx-jump-link:hover .hx-jump-label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+}
+
+.hx-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: #FFFFFF;
+}
+
+.hx-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Sparkle drawn as an outline, to match the other two line icons */
+.hx-jump-link[href="#ai"] .hx-icon path {
+    fill: none;
+}
+
+.hx-jump-arrow {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+}
+
+.hx-jump-link:hover .hx-jump-arrow {
+    transform: translateY(2px);
+}
+
+@media (max-width: 899px) {
+    .hx-jump-link {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 767px) {
+    .hx-hero {
+        padding: calc(72px + 40px) 20px 36px;
+    }
+    .hx-line {
+        margin-bottom: 28px;
+    }
+    .hx-jump {
+        margin-top: 40px;
+        padding-top: 8px;
+        max-width: 420px;
+    }
+    .hx-jump-list {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .hx-jump-list li + li {
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .hx-jump-link {
+        padding: 12px 4px;
+        border-radius: 10px;
+    }
+    .hx-jump-label {
+        flex: 1 1 auto;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+    .hx-jump-link {
+        flex-direction: column;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 10px;
+    }
+    .hx-jump-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hx-page .hero-btn.hx-cta {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 380px) {
+    .hx-page .hx-cta {
+        font-size: 1rem;
+        padding: 14px 12px 12px;
+    }
+    .hx-title {
+        font-size: 2.75rem;
+    }
+    .hx-jump-link {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hx-jump-arrow {
+        transition: none !important;
+    }
+}
+
+/* section icons sit beside the label, like the hero links */
+.sb-head-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.sb-head-row .sb-head-icon { width: 44px; height: 44px; margin: 0; border-radius: 12px; flex: 0 0 auto; }
+.sb-head-row .sb-head-icon svg { width: 22px; height: 22px; }
+.sb-head-row .sb-label { margin: 0; max-width: none; text-align: left; }
+@media (max-width: 699px) {
+    /* phones: icon above the label */
+    .sb-head-row { flex-direction: column; gap: 12px; }
+    .sb-head-row .sb-head-icon { width: 40px; height: 40px; }
+    .sb-head-row .sb-label { text-align: center; }
+}
+
+/* ==========================================================
+   Type scale (17 Dec): calmer headings, Delivery fits one screen
+   ========================================================== */
+.hx-title { font-size: clamp(2.25rem, 5vw, 4rem); }                 /* 64px desktop, as Home; 36px phone */
+.sb-label { font-size: clamp(1.125rem, 1.6vw, 1.375rem); }          /* section label: 22px / 18px */
+.sb-intro--payoff { font-size: clamp(1.375rem, 2.5vw, 2.25rem); }   /* Delivery line: 36px / 22px */
+
+/* Delivery: tighter space and slightly smaller phones on wide screens */
+#delivery .sb-head {
+    padding-top: clamp(64px, 6vw, 88px);
+    margin-bottom: clamp(36px, 3.5vw, 48px);
+}
+.sb-chapter--c .sb-arrive { padding-bottom: clamp(64px, 6vw, 88px); }
+.sb-intro--payoff { margin-top: 20px; }
+@media (min-width: 1200px) {
+    .sb-arrive { --sb-pw: 250px; }
+}
+
+/* section icons line up with the capitals of the label */
+.sb-head-row .sb-label { line-height: 1.15; }
+@media (min-width: 700px) {
+    .sb-head-row .sb-label { position: relative; top: 0.06em; }
+}
+/* the paper-plane drawing sits low-left in its square: nudge it to the optical centre */
+#delivery .sb-head-icon svg,
+.hx-jump-link[href="#delivery"] .hx-icon svg { transform: translate(1px, -1px); }
+.sb-intro { font-size: clamp(1.25rem, 2.1vw, 1.875rem); }          /* line under the label: 30px / 20px */
+
+/* Delivery fits one screen: payoff on two lines, phones sized to the screen height */
+.sb-intro.sb-intro--payoff,
+.sb-intro--payoff { font-size: clamp(1.375rem, 2.5vw, 2.25rem); max-width: 34ch; }
+#delivery .sb-head { padding-top: clamp(56px, 5vw, 72px); }
+@media (min-width: 1200px) {
+    .sb-arrive { --sb-pw: 230px; }
+}
+@media (min-width: 1200px) and (max-height: 820px) {
+    .sb-arrive { --sb-pw: 216px; }
+    #delivery .sb-head { padding-top: 32px; margin-bottom: 24px; }
+}
+@media (min-width: 1700px) and (min-height: 1000px) {
+    .sb-arrive { --sb-pw: 260px; }
+}
+
+/* AI section label: a deeper blue on the pale tint (AA contrast) */
+#ai .sb-label { color: #0060D9; }
+
+/* a section focused after a hero link jump shows no outline */
+.sb-chapter:focus,
+section[tabindex="-1"]:focus { outline: none; }
+
+@media (max-width: 350px) {
+    .hx-page .hero-btn.hx-cta {
+        font-size: 0.9375rem;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}

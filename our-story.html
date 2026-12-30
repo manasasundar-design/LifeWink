@@ -4,478 +4,176 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Story - LifeWink</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="description" content="With LifeWink, you turn your love into LifeWinks today, and share your LifeWinks with those you love beyond your lifetime, to stay connected across generations.">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/styles.css?v=2.0-20261230i">
     <link rel="preload" href="fonts/Axiforma-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/Axiforma-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         /* ========================================
-           Our Story Page - Specific Styles
+           Our Story
            ======================================== */
 
-        /* Hero Section with Primary Blue */
+        /* Hero: same scale as Experience LifeWink for Free */
         .story-hero {
-            position: relative;
-            padding: 120px 0 190px;
-            background: linear-gradient(180deg,
-                #0068E6 0,
-                #0068E6 150px,
-                #1882F3 60%,
-                #62B3FC 75%,
-                #C8E6FF 88%,
-                #FFFFFF 100%
-            );
-        }
-
-        .story-video-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
-            background: var(--gray-200);
-            aspect-ratio: 16 / 9;
-        }
-
-        .story-hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background:
-                radial-gradient(ellipse 600px 400px at 20% 30%, rgba(255,255,255,0.06) 0%, transparent 70%),
-                radial-gradient(ellipse 500px 300px at 80% 60%, rgba(255,255,255,0.04) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .story-hero-content {
-            position: relative;
-            z-index: 3;
+            background: var(--primary-blue) url("images/wave-background.webp") center / cover no-repeat;
+            padding: 148px 0 88px;
             text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
         }
 
         .story-hero-title {
-            font-size: 46px;
+            font-size: 64px;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.2;
-            margin-bottom: 20px;
+            line-height: 1.15;
+            margin-bottom: 28px;
         }
 
         .story-hero-subtitle {
-            font-size: 1.2rem;
-            color: #FFFFFF;
-            line-height: 1.65;
-            max-width: 900px;
-            margin: 0 auto;
-            white-space: nowrap;
-        }
-
-        .video-section-heading {
-            font-size: clamp(1.5rem, 2.5vw, 1.75rem);
-            font-weight: 700;
-            color: var(--gray-900);
-            letter-spacing: -0.02em;
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        @media (max-width: 768px) {
-            .video-section-heading {
-                font-size: 1.5rem;
-                margin-bottom: 24px;
-            }
-        }
-
-        /* Video Container — old styles replaced by scroll-animated version above */
-
-        .story-video-wrapper > img,
-        .story-video-wrapper > iframe {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* YouTube-style title bar at top of thumbnail */
-        .video-title-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 14px 20px 28px;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
-            color: #FFFFFF;
-            font-size: 1rem;
+            font-size: 1.375rem;
             font-weight: 600;
-            line-height: 1.3;
-            text-align: left;
-            z-index: 3;
-            pointer-events: none;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 12px;
+            color: #FFFFFF;
+            line-height: 1.55;
+            max-width: 680px;
+            margin: 0 auto;
+            text-wrap: balance;
         }
 
-        .video-title-avatar {
-            flex-shrink: 0;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .video-title-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .video-title-text {
-            flex: 1;
-        }
-
-        /* Video Overlay with Play Button */
-        .video-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.3s ease;
-            z-index: 2;
-        }
-
-        .video-overlay:hover {
-            background: rgba(0, 0, 0, 0.02);
-        }
-
-        .video-overlay.hidden {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-        }
-
-        .video-play-btn {
-            width: 64px;
-            height: 64px;
-            background: #FFFFFF;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-            border: none;
-        }
-
-        .video-overlay:hover .video-play-btn,
-        .video-play-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .video-play-btn svg {
-            width: 40px;
-            height: 40px;
-            color: var(--primary-blue);
-            margin-left: 5px;
-        }
-
-        .story-video-caption {
-            font-size: 1.125rem;
-            font-weight: 500;
-            color: var(--gray-600);
-            margin-bottom: 30px;
-        }
-
-        .story-hero-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .story-hero-buttons .btn {
-            min-width: 160px;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--gray-700);
-            border: 2px solid var(--gray-300);
-        }
-
-        .btn-outline:hover {
-            background: var(--gray-100);
-            border-color: var(--gray-400);
-            transform: translateY(-2px);
-        }
-
-        /* Founder Section */
+        /* Founder's letter: photo level with the wordmark */
         .founder-section {
-            position: relative;
-            z-index: 3;
-            padding: 20px 0 100px;
-            background: var(--white);
+            padding: 88px 0 96px;
+            background: #FFFFFF;
         }
 
         .founder-grid {
             display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 60px;
+            grid-template-columns: 360px minmax(0, 640px);
+            justify-content: center;
             align-items: start;
-        }
-
-        .founder-image-wrapper {
-            position: static;
-            margin-top: 10px;
+            gap: 72px;
         }
 
         .founder-image {
-            width: 100%;
             aspect-ratio: 1;
-            border-radius: 16px;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 16px 40px rgba(10, 45, 100, 0.14);
         }
 
         .founder-image img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .founder-image-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--gray-200) 0%, var(--gray-300) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .founder-image-placeholder svg {
-            width: 64px;
-            height: 64px;
-            color: var(--gray-400);
-        }
-
-        .founder-image-placeholder span {
-            color: var(--gray-500);
-            font-size: 0.875rem;
-        }
-
-        .founder-content {
-            padding-top: 10px;
-        }
-
-        .founder-section-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--gray-900);
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid var(--gray-200);
-        }
-
-        .founder-text {
-            font-size: 1.0625rem;
-            line-height: 1.8;
-            color: #000000;
-        }
-
-        .founder-text p {
+        .founder-wordmark {
+            display: block;
+            width: 154px;
+            height: auto;
             margin-bottom: 24px;
         }
 
-        .founder-text p:last-of-type {
-            margin-bottom: 0;
+        .founder-text {
+            font-size: 1.125rem;
+            line-height: 1.75;
+            color: #0F1F3D;
         }
 
-        .founder-cta-btn {
-            display: inline-flex;
-            align-items: center;
-            margin-top: 32px;
-            margin-bottom: 32px;
+        .founder-text p + p {
+            margin-top: 24px;
         }
 
         .founder-signature {
-            padding-top: 24px;
+            margin-top: 32px;
             font-size: 1.0625rem;
-            line-height: 1.8;
-            color: #000000;
+            line-height: 1.6;
         }
 
         .founder-closing {
-            margin-bottom: 20px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--gray-200);
-            display: inline-block;
-            min-width: 80px;
+            color: #33415C;
+            margin-bottom: 14px;
         }
 
         .founder-name {
-            font-size: 1.0625rem;
+            font-size: 1.375rem;
             font-weight: 600;
-            color: #000000;
-            margin-bottom: 2px;
+            line-height: 1.4;
+            color: #0F1F3D;
+            margin-bottom: 8px;
         }
 
         .founder-title {
-            color: #000000;
-            margin-bottom: 1px;
+            font-weight: 500;
+            color: var(--primary-blue-dark);
         }
 
-        /* Responsive Styles */
-        @media (max-width: 1024px) {
+        @media (max-width: 1150px) {
             .founder-grid {
-                grid-template-columns: 280px 1fr;
-                gap: 40px;
-            }
-
-        }
-
-        @media (min-width: 1440px) {
-            .story-hero {
-                padding: 110px 0 100px;
+                grid-template-columns: 280px minmax(0, 640px);
+                gap: 48px;
             }
         }
 
-        @media (min-width: 1600px) {
-            .story-hero {
-                padding: 100px 0 90px;
-            }
-        }
-
-        @media (min-width: 1920px) {
-            .story-hero {
-                padding: 90px 0 80px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .story-hero {
-                padding: 110px 0 40px;
-            }
-
+        /* Tablets and phones */
+        @media (max-width: 1023px) {
             .story-hero-title {
-                font-size: 32px;
+                font-size: 48px;
             }
 
             .story-hero-subtitle {
-                white-space: normal;
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .story-hero {
+                padding: 116px 0 56px;
+            }
+
+            .story-hero-title {
+                font-size: 40px;
+                margin-bottom: 16px;
+            }
+
+            .story-hero-subtitle {
+                font-size: 1.125rem;
             }
 
             .founder-section {
-                padding: 60px 0;
+                padding: 48px 0 64px;
             }
 
             .founder-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 36px;
             }
 
-            .founder-image-wrapper {
-                position: static;
-                max-width: 300px;
+            .founder-image {
+                max-width: 280px;
                 margin: 0 auto;
             }
 
-            .founder-content {
-                padding-top: 0;
+            .founder-wordmark {
+                width: 132px;
+                margin-bottom: 20px;
             }
 
+            .founder-text {
+                font-size: 1.0625rem;
+                line-height: 1.7;
+            }
         }
-
-        /* Animation Classes */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .fade-in-left {
-            opacity: 0;
-            transform: translateX(-30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in-left.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .fade-in-right {
-            opacity: 0;
-            transform: translateX(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in-right.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .delay-100 { transition-delay: 0.1s; }
-        .delay-200 { transition-delay: 0.2s; }
-        .delay-300 { transition-delay: 0.3s; }
-        .delay-400 { transition-delay: 0.4s; }
 
         /* ========================================
-           Our Values Section — Individual Cards
+           Guiding Principles Section — Individual Cards
            ======================================== */
         .values-section {
             padding: 48px 0 64px;
             background: #F8FBFF;
             text-align: center;
-        }
-
-        .values-label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--primary-blue);
-            line-height: 1;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-        }
-
-        .values-label-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--primary-blue);
-            position: relative;
-            top: -1px;
-            border-radius: 50%;
-            flex-shrink: 0;
         }
 
         .values-heading {
@@ -546,7 +244,7 @@
         }
 
         .value-description {
-            font-size: 0.875rem;
+            font-size: 1rem;
             color: var(--gray-900);
             line-height: 1.65;
         }
@@ -554,6 +252,13 @@
         @media (max-width: 1024px) {
             .values-grid {
                 gap: 16px;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .values-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -566,12 +271,18 @@
             }
             .values-grid {
                 display: grid;
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
                 gap: 20px;
                 padding: 0;
             }
             .value-card {
                 padding: 24px 16px;
+            }
+        }
+
+        @media (max-width: 359px) {
+            .values-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     </style>
@@ -581,18 +292,17 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <img src="images/logo-white.png" alt="LifeWink" class="logo-img logo-white">
-                <img src="images/logo-blue.png" alt="LifeWink" class="logo-img logo-blue">
+                <img src="images/logo-white.png?v=20261217" alt="LifeWink" class="logo-img logo-white">
+                <img src="images/logo-blue.png?v=20261217" alt="LifeWink" class="logo-img logo-blue">
             </a>
             <div class="nav-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="how-it-works.html" class="nav-link">How it Works</a>
-                <a href="subscriptions.html" class="nav-link">Subscriptions</a>
                 <a href="faqs.html" class="nav-link">FAQs</a>
                 <a href="our-story.html" class="nav-link active">Our Story</a>
-                <a href="download.html" class="btn nav-cta">Try LifeWink for Free</a>
+                <a href="download.html" class="btn nav-cta">Experience LifeWink for Free</a>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -604,10 +314,9 @@
     <div class="mobile-menu" id="mobileMenu">
         <a href="index.html" class="mobile-nav-link">Home</a>
         <a href="how-it-works.html" class="mobile-nav-link">How it Works</a>
-        <a href="subscriptions.html" class="mobile-nav-link">Subscriptions</a>
         <a href="faqs.html" class="mobile-nav-link">FAQs</a>
         <a href="our-story.html" class="mobile-nav-link active">Our Story</a>
-        <a href="download.html" class="btn btn-primary mobile-cta">Try LifeWink for Free</a>
+        <a href="download.html" class="btn btn-primary mobile-cta">Experience LifeWink for Free</a>
     </div>
 
     <!-- Hero Section (Blue) -->
@@ -615,7 +324,7 @@
         <div class="container">
             <div class="story-hero-content fade-in-up">
                 <h1 class="story-hero-title">Our Story</h1>
-                <p class="story-hero-subtitle">LifeWink carries forth the greatest gift we have in life – to love and to be loved</p>
+                <p class="story-hero-subtitle">The private, safe and authentic multimedia and AI app for humankind to stay connected across generations.</p>
             </div>
         </div>
     </section>
@@ -627,60 +336,36 @@
                 <!-- Founder Image -->
                 <div class="founder-image-wrapper fade-in-left">
                     <div class="founder-image">
-                        <img src="images/story/jim-baumann.png" alt="Jim Baumann, Founder of LifeWink">
+                        <img src="images/story/jim-baumann.webp?v=20261230e" alt="Jim Baumann, Founder of LifeWink">
                     </div>
                 </div>
 
                 <!-- Founder Content -->
                 <div class="founder-content fade-in-right">
+                    <img class="founder-wordmark" src="images/logo-blue.png?v=20261217" alt="LifeWink" width="318" height="70">
                     <div class="founder-text">
-                        <p>My life experiences have reinforced something I believe to be true: to love and to be loved is life's greatest gift.</p>
-
-                        <p>LifeWink was created from that belief — reimagining how we capture and share our love, today and beyond our lifetime.</p>
-
-                        <p>Guided by love, integrity, innovation, and excellence, we put your well-being at the center of everything we do. We are deeply committed to your privacy, your safety, and ensuring that every LifeWink is authentic and true to you.</p>
-
-                        <p>I wish our world was more loving, and that I could be receiving LifeWinks today from those I love and who are no longer here. Hoping you choose to capture and share your love through LifeWink, and that we leave you in awe, every step of the way.</p>
+                        <p>My life experiences have reinforced something I believe to be true: to love and to be loved is life&rsquo;s greatest gift. LifeWink was created from that belief.</p>
+                        <p>With LifeWink, you turn your love into LifeWinks today, and share your LifeWinks with those you love beyond your lifetime, to stay connected across generations. Creating and receiving LifeWinks is profoundly moving, deeply personal and immersed in love.</p>
+                        <p>Guided by love, integrity, innovation and excellence, we put your well-being at the center of everything we do. We are deeply committed to the privacy and safety of you and your loved ones, and to ensuring that every LifeWink is authentic and true to you.</p>
+                        <p>I wish our world were more loving, and that I could be receiving LifeWinks today from those I love and who are no longer here. Hoping you choose to turn your love into LifeWinks, and that we leave you in awe, every step of the way.</p>
                     </div>
 
                     <div class="founder-signature">
                         <p class="founder-closing">Kindly,</p>
                         <p class="founder-name">Jim Baumann</p>
                         <p class="founder-title">Founder</p>
-                        <p class="founder-title">Chief Trust Officer and CEO</p>
+                        <p class="founder-title">Chief Trust Officer &amp; CEO</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Video Section -->
-    <section class="video-section">
-        <div class="container">
-            <h2 class="video-section-heading fade-in-up">About LifeWink</h2>
-            <div class="story-video-wrapper fade-in-up" id="storyVideoPlayer" data-youtube-id="6yGt_joJ9GI">
-                <img src="images/story/our-story-video-thumbnail.jpg" alt="The LifeWink story">
-                <div class="video-title-overlay">
-                    <span class="video-title-avatar"><img src="images/story/mylifewinks-avatar.jpg" alt="MyLifeWinks"></span>
-                    <span class="video-title-text">LifeWink — Turn your love into LifeWinks today.</span>
-                </div>
-                <div class="video-overlay" id="videoOverlay">
-                    <button class="video-play-btn" aria-label="Play video">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Our Values Section -->
+    <!-- Guiding Principles Section -->
     <section class="values-section">
         <div class="container">
-            <h2 class="values-label fade-in-up"><span class="values-label-dot"></span>Our Values</h2>
             <h2 class="values-heading fade-in-up delay-100">Guiding Principles</h2>
-            <p class="values-subtitle fade-in-up delay-200">LifeWink's highest priority is our users' well-being. Guided by our core principles, we are dedicated to creating a trustworthy, private, safe, secure and authentic experience.</p>
+            <p class="values-subtitle fade-in-up delay-200">LifeWink&rsquo;s highest priority is our consumers&rsquo; well-being. Guided by our core principles, we are dedicated to creating a trustworthy, private, safe and authentic experience.</p>
             <div class="values-grid">
                 <!-- Love -->
                 <div class="value-card fade-in-up delay-100">
@@ -691,7 +376,7 @@
                     </div>
                     <h3 class="value-title">Love</h3>
                     <div class="value-divider"></div>
-                    <p class="value-description">Be respectful, kind, and compassionate.</p>
+                    <p class="value-description">Be respectful, kind and compassionate.</p>
                 </div>
                 <!-- Integrity -->
                 <div class="value-card fade-in-up delay-200">
@@ -702,7 +387,7 @@
                     </div>
                     <h3 class="value-title">Integrity</h3>
                     <div class="value-divider"></div>
-                    <p class="value-description">Act with honesty, transparency and high minded principles; be trustworthy.</p>
+                    <p class="value-description">Act with honesty, transparency and high-minded principles; be trustworthy.</p>
                 </div>
                 <!-- Innovation -->
                 <div class="value-card fade-in-up delay-300">
@@ -713,7 +398,7 @@
                     </div>
                     <h3 class="value-title">Innovation</h3>
                     <div class="value-divider"></div>
-                    <p class="value-description">Work curiously, creatively and brilliantly; build something that's never existed.</p>
+                    <p class="value-description">Work curiously, creatively and brilliantly; build something that&rsquo;s never existed.</p>
                 </div>
                 <!-- Excellence -->
                 <div class="value-card fade-in-up delay-400">
@@ -724,7 +409,7 @@
                     </div>
                     <h3 class="value-title">Excellence</h3>
                     <div class="value-divider"></div>
-                    <p class="value-description">Create a customer experience of the highest quality.</p>
+                    <p class="value-description">Create a consumer experience of the highest quality.</p>
                 </div>
             </div>
         </div>
@@ -737,9 +422,9 @@
             <div class="container">
                 <div class="cta-content fade-in-up">
                     <h2 class="cta-title">LifeWink carries forth the greatest gift we have in life – to love and to be loved.</h2>
-                    <p class="cta-subtitle">To Love is to create a LifeWink. To be Loved is to receive a LifeWink.</p>
+                    <p class="cta-subtitle">To Love is to create a LifeWink.<br>To be Loved is to receive a LifeWink.</p>
                     <a href="download.html" class="btn cta-btn">
-                        Try LifeWink for Free
+                        Experience LifeWink for Free
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -754,7 +439,7 @@
                 <div class="footer-main">
                     <div class="footer-col footer-col-logo">
                         <a href="index.html" class="footer-logo">
-                            <img src="images/logo-white.png" alt="LifeWink">
+                            <img src="images/logo-white.png?v=20261217" alt="LifeWink">
                         </a>
                         <div class="footer-follow-contact-row">
                         <div class="footer-follow-group">
@@ -775,34 +460,33 @@
                         <nav class="footer-nav">
                             <a href="index.html">Home</a>
                             <a href="how-it-works.html">How it Works</a>
-                            <a href="subscriptions.html">Subscriptions</a>
                             <a href="faqs.html">FAQs</a>
                             <a href="our-story.html">Our Story</a>
                         </nav>
                     </div>
                     <div class="footer-col footer-col-download">
-                        <h4 class="footer-col-title">LifeWink is Free to download or use in any browser.</h4>
+                        <h4 class="footer-col-title">LifeWink is free to download or use in any browser.</h4>
                         <div class="footer-badges">
                             <a href="https://apps.apple.com/us/app/lifewink/id6740339218" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/app-store.png" alt="Download on the App Store">
+                                <img src="images/badges/app-store.png?v=20261217" alt="Download on the App Store">
                             </a>
                             <a href="https://play.google.com/store/apps/details?id=com.lifewink.mobileapp" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/google-play.png" alt="Get it on Google Play">
+                                <img src="images/badges/google-play.png?v=20261217" alt="Get it on Google Play">
                             </a>
                             <a href="https://www.lifewink.com/" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/web-app.png" alt="Use Web App">
+                                <img src="images/badges/web-app.png?v=20261217" alt="Use Web App">
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
-                    <p class="footer-watermark">Share Your Love</p>
+                    <p class="footer-watermark">Turn Your Love into LifeWinks</p>
                 </div>
             </div>
         </footer>
     </div>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261230b"></script>
     <script>
         // Scroll animations
         document.addEventListener('DOMContentLoaded', function() {
@@ -824,58 +508,6 @@
                 observer.observe(el);
             });
 
-            // YouTube video player with modal lightbox
-            const player = document.getElementById('storyVideoPlayer');
-            const overlay = document.getElementById('videoOverlay');
-
-            if (player && overlay) {
-                const youtubeId = player.getAttribute('data-youtube-id');
-
-                if (youtubeId) {
-                    const backdrop = document.createElement('div');
-                    backdrop.className = 'video-modal-backdrop';
-                    const container = document.createElement('div');
-                    container.className = 'video-modal-container';
-                    const closeBtn = document.createElement('button');
-                    closeBtn.className = 'video-modal-close';
-                    closeBtn.innerHTML = '&#10005;';
-                    closeBtn.setAttribute('aria-label', 'Close video');
-                    container.appendChild(closeBtn);
-                    backdrop.appendChild(container);
-                    document.body.appendChild(backdrop);
-
-                    let iframe = null;
-
-                    function openModal() {
-                        iframe = document.createElement('iframe');
-                        iframe.src = 'https://www.youtube.com/embed/' + youtubeId + '?autoplay=1&rel=0&modestbranding=1';
-                        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-                        iframe.setAttribute('allowfullscreen', '');
-                        iframe.setAttribute('title', 'The LifeWink story');
-                        container.appendChild(iframe);
-                        backdrop.classList.add('active');
-                        document.body.style.overflow = 'hidden';
-                    }
-
-                    function closeModal() {
-                        backdrop.classList.remove('active');
-                        document.body.style.overflow = '';
-                        if (iframe) {
-                            iframe.remove();
-                            iframe = null;
-                        }
-                    }
-
-                    overlay.addEventListener('click', openModal);
-                    closeBtn.addEventListener('click', closeModal);
-                    backdrop.addEventListener('click', function(e) {
-                        if (e.target === backdrop) closeModal();
-                    });
-                    document.addEventListener('keydown', function(e) {
-                        if (e.key === 'Escape' && backdrop.classList.contains('active')) closeModal();
-                    });
-                }
-            }
         });
     </script>
 </body>

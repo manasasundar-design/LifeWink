@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/subscriptions.html", "destination": "/", "permanent": true },
+    { "source": "/subscriptions", "destination": "/", "permanent": true }
+  ]
+}

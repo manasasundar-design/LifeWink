@@ -3,255 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get LifeWink - Download for Free</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Experience LifeWink for Free - LifeWink</title>
+    <meta name="description" content="Create and deliver unlimited private, safe and authentic Classic and AI LifeWinks for your first Recipient, for free.">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/styles.css?v=2.0-20261230i">
     <link rel="preload" href="fonts/Axiforma-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/Axiforma-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         /* ========================================
-           Get LifeWink Page — Compact layout
+           Experience LifeWink for Free
+           Blue hero, then the three cards in their own white section
            ======================================== */
+        body {
+            background: #FFFFFF;
+        }
 
-        /* Hero — matches subscriptions page height */
         .dl-hero {
-            background: var(--primary-blue);
-            padding: 120px 0 35px;
+            background: var(--primary-blue) url("images/wave-background.webp") center / cover no-repeat;
+            padding: 148px 0 88px;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .dl-hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background:
-                radial-gradient(ellipse 600px 400px at 20% 30%, rgba(255,255,255,0.06) 0%, transparent 70%),
-                radial-gradient(ellipse 500px 300px at 80% 60%, rgba(255,255,255,0.04) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .dl-hero-content {
-            position: relative;
-            z-index: 3;
-            max-width: 860px;
-            margin: 0 auto;
         }
 
         .dl-hero-title {
-            font-size: 46px;
+            font-size: 64px;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.2;
-            margin-bottom: 20px;
+            line-height: 1.15;
+            margin-bottom: 28px;
+            text-wrap: balance;
         }
 
         .dl-hero-subtitle {
-            font-size: 1.2rem;
+            font-size: 1.375rem;
+            font-weight: 600;
             color: #FFFFFF;
-            line-height: 1.6;
-            max-width: 900px;
+            line-height: 1.55;
+            max-width: 760px;
             margin: 0 auto;
-            white-space: nowrap;
+            text-wrap: balance;
         }
 
-        /* Download section — gradient continues from hero through cards */
         .dl-section {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: calc(100vh - 235px);
-            margin-top: -30px;
-            padding: 30px 0;
-            background: linear-gradient(180deg,
-                var(--primary-blue) 0%,
-                #2B8EF5 5%,
-                #4EA8FA 10%,
-                #72BBFC 16%,
-                #8FC8FD 22%,
-                #A8D5FE 30%,
-                #BDE0FF 40%,
-                #CFEAFF 55%,
-                #D8EEFF 75%,
-                #D8EEFF 100%
-            );
+            background: #FFFFFF;
+            padding: 88px 0;
+            scroll-margin-top: 40px;
         }
 
-        /* Three-column layout: Apple, Google, Desktop Browser */
         .dl-columns {
-            display: flex;
-            justify-content: center;
-            align-items: stretch;
-            gap: clamp(20px, 2.5vw, 36px);
-            max-width: clamp(700px, 75vw, 1100px);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 1180px;
             margin: 0 auto;
         }
 
         .dl-col {
-            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: clamp(28px, 2.5vw, 44px) clamp(20px, 2vw, 36px);
-            background: rgba(255, 255, 255, 0.42);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: clamp(16px, 1.5vw, 24px);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            padding: 40px 24px;
+            background: #F3F8FF;
+            border: 1px solid #D3E4FB;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(1, 105, 235, 0.08);
+            text-align: center;
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        @media (hover: hover) {
+            .dl-col:hover {
+                background: #E8F1FF;
+                border-color: #B5D2FA;
+                box-shadow: 0 16px 36px rgba(1, 105, 235, 0.16);
+            }
         }
 
         .dl-col-label {
-            font-size: 1rem;
+            font-size: 1.125rem;
             font-weight: 600;
-            color: #1a1a1a;
-            text-transform: none;
-            letter-spacing: normal;
-            margin-bottom: clamp(16px, 1.8vw, 28px);
-            text-align: center;
+            color: #0F1F3D;
+            line-height: 1.4;
+            margin-bottom: 24px;
         }
 
-        /* Single QR code per card */
-        .dl-qr-single {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: clamp(12px, 1.2vw, 18px);
-            flex: 1;
-            justify-content: center;
-        }
-
-        .dl-qr-box {
-            background: #FFFFFF;
-            border-radius: clamp(10px, 1vw, 16px);
-            padding: clamp(8px, 1vw, 14px);
-            border: 1.5px solid rgba(0, 0, 0, 0.15);
-        }
-
-        .dl-qr-box svg,
-        .dl-qr-box img {
-            display: block;
-            width: clamp(90px, 9vw, 140px);
-            height: clamp(90px, 9vw, 140px);
-            object-fit: contain;
-        }
-
-        .dl-qr-badge img {
-            height: clamp(32px, 2.8vw, 44px);
-            width: auto;
-        }
-
-        /* Web app column — content aligned to top, icon centered */
-        .dl-col-web {
-            justify-content: flex-start;
-            text-align: center;
-        }
-
+        .dl-qr-single,
         .dl-web-group {
-            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            gap: 18px;
         }
 
-        .dl-web-text {
-            font-size: clamp(0.875rem, 1vw, 1.05rem);
-            color: #1a1a1a;
-            font-weight: 500;
-            margin-bottom: 0;
-            margin-top: clamp(12px, 1.2vw, 18px);
-            line-height: 1.5;
-        }
-
+        .dl-qr-box,
         .dl-web-badge {
-            margin-top: 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            width: 172px;
+            height: 172px;
+            padding: 14px;
             background: #FFFFFF;
-            border-radius: clamp(10px, 1vw, 16px);
-            padding: clamp(8px, 1vw, 14px);
-            border: 1.5px solid rgba(0, 0, 0, 0.15);
-            width: clamp(90px, 9vw, 140px);
-            height: clamp(90px, 9vw, 140px);
-            box-sizing: content-box;
+            border: 1px solid #D5E0EF;
+            border-radius: 16px;
             overflow: hidden;
         }
 
-        .dl-web-badge img {
-            min-width: calc(100% + 16px);
-            height: auto;
+        .dl-qr-box img {
             display: block;
-            border: none;
-            outline: none;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .dl-hero {
-                padding: 110px 0 25px;
-            }
+        .dl-web-badge img {
+            display: block;
+            min-width: calc(100% + 16px);
+            height: auto;
+        }
 
+        .dl-qr-badge {
+            border-radius: 8px;
+        }
+
+        .dl-qr-badge img {
+            display: block;
+            height: 46px;
+            width: auto;
+        }
+
+        .dl-web-badge:focus-visible,
+        .dl-qr-badge:focus-visible {
+            outline: 3px solid var(--primary-blue);
+            outline-offset: 3px;
+        }
+
+        .dl-web-text {
+            font-size: 1rem;
+            color: #33415C;
+            line-height: 1.5;
+            max-width: 300px;
+            text-wrap: balance;
+        }
+
+        @media (max-width: 1023px) {
             .dl-hero-title {
-                font-size: 32px;
+                font-size: 48px;
             }
 
             .dl-hero-subtitle {
-                font-size: 1rem;
-                white-space: normal;
+                font-size: 1.25rem;
             }
 
             .dl-columns {
-                flex-direction: column;
-                gap: 24px;
-                max-width: 500px;
+                gap: 16px;
             }
 
             .dl-col {
-                padding: 32px 24px;
-            }
-
-            .dl-qr-box {
-                padding: 12px;
-            }
-
-            .dl-qr-box svg {
-                width: 110px;
-                height: 110px;
-            }
-
-            .dl-qr-badge img {
-                height: 36px;
+                padding: 32px 16px;
             }
         }
 
-        @media (max-width: 480px) {
+        /* Labels wrap here: keep the three tiles level */
+        @media (min-width: 768px) and (max-width: 1160px) {
+            .dl-col-label {
+                min-height: 2.8em;
+            }
+        }
+
+        /* Phones: the cards stack */
+        @media (max-width: 767px) {
             .dl-hero {
-                padding: 100px 0 20px;
+                padding: 116px 0 56px;
             }
 
             .dl-hero-title {
-                font-size: 1.875rem;
+                font-size: 36px;
+                margin-bottom: 16px;
             }
 
             .dl-hero-subtitle {
-                font-size: 0.95rem;
+                font-size: 1.125rem;
             }
 
             .dl-section {
-                padding: 20px 0 60px;
+                padding: 48px 0 56px;
+            }
+
+            .dl-columns {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 420px;
             }
 
             .dl-col {
                 padding: 28px 20px;
             }
 
-            .dl-qr-box svg {
-                width: 100px;
-                height: 100px;
+            .dl-col-label {
+                margin-bottom: 20px;
             }
         }
     </style>
@@ -261,18 +212,17 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <img src="images/logo-white.png" alt="LifeWink" class="logo-img logo-white">
-                <img src="images/logo-blue.png" alt="LifeWink" class="logo-img logo-blue">
+                <img src="images/logo-white.png?v=20261217" alt="LifeWink" class="logo-img logo-white">
+                <img src="images/logo-blue.png?v=20261217" alt="LifeWink" class="logo-img logo-blue">
             </a>
             <div class="nav-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="how-it-works.html" class="nav-link">How it Works</a>
-                <a href="subscriptions.html" class="nav-link">Subscriptions</a>
                 <a href="faqs.html" class="nav-link">FAQs</a>
                 <a href="our-story.html" class="nav-link">Our Story</a>
-                <a href="download.html" class="btn nav-cta">Try LifeWink for Free</a>
+                <a href="download.html" class="btn nav-cta">Experience LifeWink for Free</a>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -284,24 +234,23 @@
     <div class="mobile-menu" id="mobileMenu">
         <a href="index.html" class="mobile-nav-link">Home</a>
         <a href="how-it-works.html" class="mobile-nav-link">How it Works</a>
-        <a href="subscriptions.html" class="mobile-nav-link">Subscriptions</a>
         <a href="faqs.html" class="mobile-nav-link">FAQs</a>
         <a href="our-story.html" class="mobile-nav-link">Our Story</a>
-        <a href="download.html" class="btn btn-primary mobile-cta">Try LifeWink for Free</a>
+        <a href="download.html" class="btn btn-primary mobile-cta">Experience LifeWink for Free</a>
     </div>
 
-    <!-- Hero — Blue, same height as subscriptions -->
+    <!-- Hero -->
     <section class="dl-hero">
         <div class="container">
             <div class="dl-hero-content">
-                <h1 class="dl-hero-title">Try LifeWink for Free</h1>
-                <p class="dl-hero-subtitle">Start your Complimentary Beloved Experience — 30 days to explore and create your LifeWinks</p>
+                <h1 class="dl-hero-title">Experience LifeWink for Free</h1>
+                <p class="dl-hero-subtitle">Create and deliver unlimited private, safe and authentic Classic and AI LifeWinks for your first Recipient, for free.</p>
             </div>
         </div>
     </section>
 
-    <!-- Download Section — gradient continues, three columns -->
-    <section class="dl-section">
+    <!-- Download cards -->
+    <section class="dl-section" id="get-lifewink">
         <div class="container">
             <div class="dl-columns">
 
@@ -310,10 +259,10 @@
                     <p class="dl-col-label">Scan with your phone or tablet</p>
                     <div class="dl-qr-single">
                         <div class="dl-qr-box">
-                            <img src="images/qr/app-store-qr.jpg" alt="Scan to download LifeWink on the App Store">
+                            <img src="images/qr/app-store-qr.jpg?v=20261217" alt="Scan to download LifeWink on the App Store">
                         </div>
                         <a href="https://apps.apple.com/us/app/lifewink/id6740339218" target="_blank" rel="noopener noreferrer" class="dl-qr-badge">
-                            <img src="images/badges/app-store.png" alt="Download on the App Store">
+                            <img src="images/badges/app-store.png?v=20261217" alt="Download on the App Store">
                         </a>
                     </div>
                 </div>
@@ -323,10 +272,10 @@
                     <p class="dl-col-label">Scan with your phone or tablet</p>
                     <div class="dl-qr-single">
                         <div class="dl-qr-box">
-                            <img src="images/qr/play-store-qr.jpg" alt="Scan to download LifeWink on Google Play">
+                            <img src="images/qr/play-store-qr.jpg?v=20261217" alt="Scan to download LifeWink on Google Play">
                         </div>
                         <a href="https://play.google.com/store/apps/details?id=com.lifewink.mobileapp" target="_blank" rel="noopener noreferrer" class="dl-qr-badge">
-                            <img src="images/badges/google-play.png" alt="Get it on Google Play">
+                            <img src="images/badges/google-play.png?v=20261217" alt="Get it on Google Play">
                         </a>
                     </div>
                 </div>
@@ -336,9 +285,9 @@
                     <p class="dl-col-label">Use your desktop browser</p>
                     <div class="dl-web-group">
                         <a href="https://www.lifewink.com/" target="_blank" rel="noopener noreferrer" class="dl-web-badge">
-                            <img src="images/badges/web-app.png" alt="Log in to the Web App">
+                            <img src="images/badges/web-app.png?v=20261217" alt="Log in to the Web App">
                         </a>
-                        <p class="dl-web-text">Access LifeWink from any desktop browser — no download needed.</p>
+                        <p class="dl-web-text">Access LifeWink from any desktop browser, with no download needed.</p>
                     </div>
                 </div>
 
@@ -352,7 +301,13 @@
             <div class="container">
                 <div class="cta-content">
                     <h2 class="cta-title">LifeWink carries forth the greatest gift we have in life – to love and to be loved.</h2>
-                    <p class="cta-subtitle">To Love is to create a LifeWink. To be Loved is to receive a LifeWink.</p>
+                    <p class="cta-subtitle">To Love is to create a LifeWink.<br>To be Loved is to receive a LifeWink.</p>
+                    <a href="#get-lifewink" class="btn cta-btn">
+                        Experience LifeWink for Free
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </section>
@@ -362,7 +317,7 @@
                 <div class="footer-main">
                     <div class="footer-col footer-col-logo">
                         <a href="index.html" class="footer-logo">
-                            <img src="images/logo-white.png" alt="LifeWink">
+                            <img src="images/logo-white.png?v=20261217" alt="LifeWink">
                         </a>
                         <div class="footer-follow-contact-row">
                         <div class="footer-follow-group">
@@ -383,33 +338,32 @@
                         <nav class="footer-nav">
                             <a href="index.html">Home</a>
                             <a href="how-it-works.html">How it Works</a>
-                            <a href="subscriptions.html">Subscriptions</a>
                             <a href="faqs.html">FAQs</a>
                             <a href="our-story.html">Our Story</a>
                         </nav>
                     </div>
                     <div class="footer-col footer-col-download">
-                        <h4 class="footer-col-title">LifeWink is Free to download or use in any browser.</h4>
+                        <h4 class="footer-col-title">LifeWink is free to download or use in any browser.</h4>
                         <div class="footer-badges">
                             <a href="https://apps.apple.com/us/app/lifewink/id6740339218" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/app-store.png" alt="Download on the App Store">
+                                <img src="images/badges/app-store.png?v=20261217" alt="Download on the App Store">
                             </a>
                             <a href="https://play.google.com/store/apps/details?id=com.lifewink.mobileapp" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/google-play.png" alt="Get it on Google Play">
+                                <img src="images/badges/google-play.png?v=20261217" alt="Get it on Google Play">
                             </a>
                             <a href="https://www.lifewink.com/" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/web-app.png" alt="Use Web App">
+                                <img src="images/badges/web-app.png?v=20261217" alt="Use Web App">
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
-                    <p class="footer-watermark">Share Your Love</p>
+                    <p class="footer-watermark">Turn Your Love into LifeWinks</p>
                 </div>
             </div>
         </footer>
     </div>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261230b"></script>
 </body>
 </html>
