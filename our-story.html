@@ -8,7 +8,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="192x192" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/styles.css?v=2.0-20261230i">
+    <link rel="stylesheet" href="css/styles.css?v=2.0-20261230k">
     <link rel="preload" href="fonts/Axiforma-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/Axiforma-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
     <style>
@@ -158,7 +158,7 @@
 
             .founder-wordmark {
                 width: 132px;
-                margin-bottom: 20px;
+                margin: 0 auto 20px;
             }
 
             .founder-text {
@@ -271,18 +271,12 @@
             }
             .values-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-                gap: 20px;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
                 padding: 0;
             }
             .value-card {
-                padding: 24px 16px;
-            }
-        }
-
-        @media (max-width: 359px) {
-            .values-grid {
-                grid-template-columns: minmax(0, 1fr);
+                padding: 24px 20px;
             }
         }
     </style>
@@ -486,7 +480,7 @@
         </footer>
     </div>
 
-    <script src="js/main.js?v=20261230b"></script>
+    <script src="js/main.js?v=20261230e"></script>
     <script>
         // Scroll animations
         document.addEventListener('DOMContentLoaded', function() {
