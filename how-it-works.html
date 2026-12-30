@@ -3,28 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How It Works - LifeWink</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>How it Works - LifeWink</title>
+    <meta name="description" content="Two extraordinary ways to stay connected across generations by turning your love into LifeWinks today, and sharing your LifeWinks with those you love beyond your lifetime.">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/styles.css?v=2.0-20261230i">
+    <link rel="stylesheet" href="css/how-it-works.css?v=20261230f">
     <link rel="preload" href="fonts/Axiforma-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/Axiforma-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body class="sb-body hx-page">
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <img src="images/logo-white.png" alt="LifeWink" class="logo-img logo-white">
-                <img src="images/logo-blue.png" alt="LifeWink" class="logo-img logo-blue">
+                <img src="images/logo-white.png?v=20261217" alt="LifeWink" class="logo-img logo-white" width="477" height="105">
+                <img src="images/logo-blue.png?v=20261217" alt="LifeWink" class="logo-img logo-blue" width="318" height="70">
             </a>
             <div class="nav-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="how-it-works.html" class="nav-link active">How it Works</a>
-                <a href="subscriptions.html" class="nav-link">Subscriptions</a>
                 <a href="faqs.html" class="nav-link">FAQs</a>
                 <a href="our-story.html" class="nav-link">Our Story</a>
-                <a href="download.html" class="btn nav-cta">Try LifeWink for Free</a>
+                <a href="download.html" class="btn nav-cta">Experience LifeWink for Free</a>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -36,178 +41,186 @@
     <div class="mobile-menu" id="mobileMenu">
         <a href="index.html" class="mobile-nav-link">Home</a>
         <a href="how-it-works.html" class="mobile-nav-link active">How it Works</a>
-        <a href="subscriptions.html" class="mobile-nav-link">Subscriptions</a>
         <a href="faqs.html" class="mobile-nav-link">FAQs</a>
         <a href="our-story.html" class="mobile-nav-link">Our Story</a>
-        <a href="download.html" class="btn btn-primary mobile-cta">Try LifeWink for Free</a>
+        <a href="download.html" class="btn btn-primary mobile-cta">Experience LifeWink for Free</a>
     </div>
 
-    <!-- Hero Section - Split Layout with Gradient -->
-    <section class="hiw-hero-split">
-        <div class="hiw-hero-gradient-bg"></div>
-        <div class="container-wide">
-            <div class="hiw-hero-grid">
-                <!-- Left Content -->
-                <div class="hiw-hero-left fade-in-left">
-                    <h1 class="hiw-hero-title-lg">How It Works</h1>
-                    <p class="hiw-hero-intro">LifeWink provides two ways to capture and share your love — multimedia Classic&nbsp;LifeWinks and AI&nbsp;LifeWinks</p>
-                    <div class="hiw-hero-divider"></div>
-                    <p class="hiw-hero-subtitle-lg">All LifeWinks are authentically created by you, the Beloved, and delivered to those you love, your Recipients, privately and safely beyond your lifetime</p>
-                    <a href="download.html" class="btn hero-btn">
-                        Try LifeWink for Free
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
-                </div>
+    <main id="main" class="sb-page">
 
-                <!-- Right - Video -->
-                <div class="hiw-hero-right fade-in-right">
-                    <div class="hiw-hero-video-wrapper" id="hiwVideoPlayer" data-youtube-id="MNsvWS8SOUA">
-                        <img src="images/story/hiw-video-thumbnail.jpg" alt="How LifeWink works">
-                        <div class="hiw-video-overlay" id="hiwVideoOverlay">
-                            <button class="hiw-video-play-btn" aria-label="Play video">
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M8 5v14l11-7z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Hero (agreed): centred title, line, button; divider; three section links -->
+    <section class="hx-hero" aria-labelledby="hx-title">
+        <div class="hx-hero-inner">
+            <h1 class="hx-title" id="hx-title">How it Works</h1>
+            <p class="hx-line">Two extraordinary ways to stay connected across generations by turning your love into LifeWinks today, and sharing your LifeWinks with those you love beyond your lifetime.</p>
+            <a href="download.html" class="btn hero-btn hx-cta">
+                Experience LifeWink for Free
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <nav class="hx-jump" aria-label="Sections on this page">
+                <ul class="hx-jump-list">
+                    <li>
+                        <a href="#classic" class="hx-jump-link">
+                            <span class="hx-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15L16 10L9 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span class="hx-jump-label">Creating Your Classic LifeWinks</span>
+                            <svg class="hx-jump-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#ai" class="hx-jump-link">
+                            <span class="hx-icon" aria-hidden="true">
+                                <svg viewBox="0 0 21 22" fill="none"><path d="M1 14C5.72588 14 7.78573 11.949 7.78573 7C7.78573 11.949 9.83125 14 14.5715 14C9.83125 14 7.78573 16.1101 7.78573 21C7.78573 16.1101 5.72588 14 1 14Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.8574 5.2C14.693 5.2 15.9289 3.9694 15.9289 1C15.9289 3.9694 17.1562 5.2 20.0003 5.2C17.1562 5.2 15.9289 6.46607 15.9289 9.40001C15.9289 6.46607 14.693 5.2 11.8574 5.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span class="hx-jump-label">Creating Your AI LifeWinks</span>
+                            <svg class="hx-jump-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#delivery" class="hx-jump-link">
+                            <span class="hx-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span class="hx-jump-label">Delivery of Your Classic and AI LifeWinks</span>
+                            <svg class="hx-jump-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
         </div>
     </section>
 
-    <!-- Gradient Transition -->
-    <div class="video-section"></div>
 
-    <!-- Section 1: Classic LifeWinks - Asymmetric Bento Grid -->
-    <section class="hiw-section hiw-gradient-section hiw-gradient-classic">
-        <div class="container">
-            <h2 class="hiw-section-label fade-in-up">Classic LifeWinks</h2>
-            <div class="hiw-section-header fade-in-up">
-                <h2 class="hiw-section-title">Create Classic LifeWinks to authentically capture <span class="text-blue">your most treasured moments</span></h2>
-            </div>
+    <!-- SECTION A: Classic (agreed layout: one full-width card per item, three phones, text under) -->
+    <section class="sb-chapter sb-chapter--a" id="classic" aria-labelledby="classic-title">
+        <div class="sb-container">
+            <header class="sb-head">
+                <div class="sb-head-row"><span class="sb-head-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15L16 10L9 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h2 class="sb-label" id="classic-title">Creating Your Classic LifeWinks</h2></div>
+                <p class="sb-intro">Turn your new and existing videos, photos, audio and attachments into timeless Classic LifeWinks</p>
+            </header>
 
-            <div class="classic-rect-grid fade-in-up">
-                <!-- Top Rectangle: Future-Dated Occasions -->
-                <div class="classic-rect-card scroll-animate">
-                    <div class="classic-rect-images">
-                        <img src="images/classic-card-2a.png" alt="Classic LifeWink - Dated Occasions">
-                        <img src="images/classic-card-2b.png" alt="Classic LifeWink - Create">
-                        <img src="images/classic-card-1.png" alt="Classic LifeWink - Preview">
-                    </div>
+            <div class="classic-rect-grid sb-classic-grid">
+                <article class="classic-rect-card sb-classic-card" aria-labelledby="a1-title">
+                    <ol class="classic-rect-images sb-classic-images">
+                        <li><img src="images/classic-card-2a.webp?v=20261230e" width="1310" height="2708" loading="lazy" alt="Choosing a Dated occasion, such as a Birthday, for a Classic LifeWink in the LifeWink app"></li>
+                        <li><img src="images/classic-card-2b.webp?v=20261230e" width="1310" height="2708" loading="lazy" alt="Creating a Birthday Classic LifeWink: the occasion form"></li>
+                        <li><img src="images/classic-card-1.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="Previewing the finished Classic LifeWink, Ice Cream Days"></li>
+                    </ol>
                     <div class="classic-rect-text">
-                        <h3 class="classic-rect-title">Authentically capture and share Classic LifeWinks on future-dated occasions</h3>
-                        <p class="classic-rect-desc">Beloveds create multimedia Classic LifeWinks, scheduled for future dated occasions including Birthdays, Holidays, Anniversaries, and Custom Moments, with the ability to save drafts and preview before delivery to their Recipients.</p>
+                        <h3 class="classic-rect-title" id="a1-title">Future Occasions With a Known Date</h3>
+                        <p class="classic-rect-desc">Create Classic LifeWinks for Birthdays, Holidays, Anniversaries and custom dated occasions, which you can preview and edit at any time.</p>
                     </div>
-                </div>
+                </article>
 
-                <!-- Bottom Rectangle: Undated Occasions -->
-                <div class="classic-rect-card scroll-animate">
-                    <div class="classic-rect-images">
-                        <img src="images/classic-card-3a.png" alt="Classic LifeWink - Undated Occasions">
-                        <img src="images/classic-card-3b.png" alt="Classic LifeWink - Undated Selection">
-                        <img src="images/classic-card-4.png" alt="Classic LifeWink - Draft Preview">
-                    </div>
+                <article class="classic-rect-card sb-classic-card" aria-labelledby="a2-title">
+                    <ol class="classic-rect-images sb-classic-images">
+                        <li><img src="images/classic-card-3a.webp?v=20261230e" width="1310" height="2708" loading="lazy" alt="Choosing an Undated occasion, such as a Wedding, for a Classic LifeWink in the LifeWink app"></li>
+                        <li><img src="images/classic-card-3b.webp?v=20261230e" width="1310" height="2708" loading="lazy" alt="Creating a Wedding Classic LifeWink: the occasion form"></li>
+                        <li><img src="images/classic-card-4.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="Previewing the finished Classic LifeWink, Happy Wedding"></li>
+                    </ol>
                     <div class="classic-rect-text">
-                        <h3 class="classic-rect-title">Authentically capture and share Classic LifeWinks on future undated occasions</h3>
-                        <p class="classic-rect-desc">Beloveds create multimedia Classic LifeWinks, scheduled for undated occasions including Weddings, Births, Graduations, and Custom Moments, with the ability to save drafts and preview before delivering to your Recipients.</p>
+                        <h3 class="classic-rect-title" id="a2-title">Future Occasions With a Date Not Yet Known</h3>
+                        <p class="classic-rect-desc">Create Classic LifeWinks for Weddings, Births, Graduations and custom undated occasions, which you can preview and edit at any time.</p>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Section 2: AI LifeWinks - Asymmetric Bento Grid -->
-    <section class="hiw-section hiw-gradient-section hiw-gradient-ai">
-        <div class="container">
-            <h2 class="hiw-section-label fade-in-up">AI LifeWinks</h2>
-            <div class="hiw-section-header fade-in-up">
-                <h2 class="hiw-section-title">Create AI LifeWinks to authentically capture <span class="text-blue">what you value most</span></h2>
-            </div>
+    <!-- SECTION B: AI, two flows (each = one real in-app flow, in order) -->
+    <section class="sb-chapter sb-chapter--b" id="ai" aria-labelledby="ai-title">
+        <div class="sb-container">
+            <header class="sb-head">
+                <div class="sb-head-row"><span class="sb-head-icon" aria-hidden="true">
+                    <svg width="24" height="25" viewBox="0 0 21 22" fill="none"><path d="M1 14C5.72588 14 7.78573 11.949 7.78573 7C7.78573 11.949 9.83125 14 14.5715 14C9.83125 14 7.78573 16.1101 7.78573 21C7.78573 16.1101 5.72588 14 1 14Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.8574 5.2C14.693 5.2 15.9289 3.9694 15.9289 1C15.9289 3.9694 17.1562 5.2 20.0003 5.2C17.1562 5.2 15.9289 6.46607 15.9289 9.40001C15.9289 6.46607 14.693 5.2 11.8574 5.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h2 class="sb-label" id="ai-title">Creating Your AI LifeWinks</h2></div>
+                <p class="sb-intro">Turn your adventures, values and stories into <span class="sb-nowrap">two-way</span> interactive AI LifeWinks</p>
+            </header>
 
-            <div class="asym-bento-grid asym-bento-grid-ai fade-in-up">
-                <!-- Row 1: Wide (2 phones) left + Narrow (1 phone) right -->
-                <div class="asym-card asym-wide classic-2x2-card scroll-animate">
-                    <div class="asym-card-images">
-                        <img src="images/ai-card-1c.png" alt="AI Authentic Capture - LifeWink App">
-                        <img src="images/ai-card-1b.png" alt="AI Authentic Capture - LifeWink App">
-                    </div>
-                    <div class="asym-card-text">
-                        <h3 class="classic-2x2-title">Authentic Capture</h3>
-                        <p class="classic-2x2-desc">Beloveds create authentic AI LifeWinks via Chat and Voice contributions and responses to 125+ meaningful prompts and questions across six key topic areas.</p>
-                    </div>
+            <article class="sb-row" aria-labelledby="b1-title">
+                <div class="sb-row-text">
+                    <h3 class="sb-row-title" id="b1-title"><span class="sb-nowrap">Recipient-Focused</span> and <span class="sb-nowrap">Topic-Focused</span> Contributions</h3>
+                    <p class="sb-row-desc">Create AI LifeWinks from your Chat and Voice contributions and responses to 125+ inspirational prompts and questions about each Recipient for that Recipient's AI LifeWinks, and across five topic areas for all your Recipients' AI LifeWinks.</p>
                 </div>
+                <div class="sb-rail">
+                    <ol class="sb-steps" aria-label="Recipient-Focused and Topic-Focused Contributions, screens in order">
+                        <li class="sb-step">
+                            <img src="images/ai-card-2.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="The Recipients list, showing Chat and Voice progress for each Recipient">
+                        </li>
+                        <li class="sb-step">
+                            <img src="images/ai-card-1c.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="The AI LifeWinks home, with Recipient Focused Contributions and 5 Topic Focused Contribution Areas such as Family and Friends">
+                        </li>
+                        <li class="sb-step">
+                            <img src="images/ai-card-1b.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="One Recipient's AI Voice questions, answered by recording your voice">
+                        </li>
+                    </ol>
+                </div>
+            </article>
 
-                <div class="asym-card asym-narrow classic-2x2-card scroll-animate">
-                    <div class="asym-card-images">
-                        <img src="images/ai-card-2.png" alt="AI Tailor for Recipient - LifeWink App">
-                    </div>
-                    <div class="asym-card-text">
-                        <h3 class="classic-2x2-title">Tailor for Each Recipient</h3>
-                        <p class="classic-2x2-desc">Beyond the prompts and questions, each authentic AI LifeWink is tailored by the Beloved, for their Recipient.</p>
-                    </div>
+            <article class="sb-row sb-row--flip" aria-labelledby="b2-title">
+                <div class="sb-row-text">
+                    <h3 class="sb-row-title" id="b2-title">Progress Tracking and Preview Before Delivery</h3>
+                    <p class="sb-row-desc">Track your contribution progress. Once you reach your contribution milestones, you can preview your AI LifeWinks to get a sense of your Recipients' experience and know your AI LifeWinks will be delivered.</p>
                 </div>
+                <div class="sb-rail">
+                    <ol class="sb-steps" aria-label="Progress Tracking and Preview Before Delivery, screens in order">
+                        <li class="sb-step">
+                            <img src="images/ai-card-3.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="The Progress screen, tracking each Recipient's contribution milestones">
+                        </li>
+                        <li class="sb-step">
+                            <img src="images/ai-card-4a.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="The AI LifeWink Preview in AI Chat, chatting as your Recipient would">
+                        </li>
+                        <li class="sb-step">
+                            <img src="images/ai-card-4b.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="The AI LifeWink Preview in AI Voice, hearing your AI LifeWink voice">
+                        </li>
+                    </ol>
+                </div>
+            </article>
+        </div>
+    </section>
 
-                <!-- Row 2: Narrow (1 phone) left + Wide (2 phones) right -->
-                <div class="asym-card asym-narrow classic-2x2-card scroll-animate">
-                    <div class="asym-card-images">
-                        <img src="images/ai-card-3.png" alt="AI Build Over Time - LifeWink App">
-                    </div>
-                    <div class="asym-card-text">
-                        <h3 class="classic-2x2-title">Contribute Over Time</h3>
-                        <p class="classic-2x2-desc">Beloveds track progress through contribution milestones as they build their authentic AI LifeWinks over time.</p>
-                    </div>
-                </div>
+    <!-- SECTION C: Delivery, both Recipient phones together -->
+    <section class="sb-chapter sb-chapter--c" id="delivery" aria-labelledby="delivery-title">
+        <div class="sb-container">
+            <header class="sb-head">
+                <div class="sb-head-row"><span class="sb-head-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h2 class="sb-label" id="delivery-title">Delivery of Your Classic and AI LifeWinks</h2></div>
+                <p class="sb-intro sb-intro--payoff">All your created LifeWinks are shared privately, safely and authentically with your Recipients beyond your lifetime, exactly as you intended</p>
+            </header>
 
-                <div class="asym-card asym-wide classic-2x2-card scroll-animate">
-                    <div class="asym-card-images">
-                        <img src="images/ai-card-4a.png" alt="AI Preview and Test - LifeWink App">
-                        <img src="images/ai-card-4b.png" alt="AI Preview and Test - LifeWink App">
+            <div class="sb-arrive">
+                <article class="sb-arrive-item sb-arrive-item--c1" aria-labelledby="c1-title">
+                    <figure class="sb-arrive-phone">
+                        <img src="images/scheduled-phone-right.webp?v=20261230e" width="1368" height="2828" loading="lazy" alt="A Recipient opening a delivered Classic LifeWink, Happy Wedding from Ralph Edwards">
+                    </figure>
+                    <div class="sb-arrive-text">
+                        <h3 class="sb-arrive-title" id="c1-title">Your Recipients View Your Heartfelt Classic LifeWinks</h3>
+                        <p class="sb-arrive-desc">Your Recipients can view your delivered Classic LifeWinks as often as they would like.</p>
                     </div>
-                    <div class="asym-card-text">
-                        <h3 class="classic-2x2-title">Preview Before Sharing</h3>
-                        <p class="classic-2x2-desc">Beloveds preview the Chat and Voice experience of their authentic AI LifeWinks before scheduling delivery to their Recipients.</p>
+                </article>
+                <article class="sb-arrive-item sb-arrive-item--c2" aria-labelledby="c2-title">
+                    <figure class="sb-arrive-phone sb-arrive-phone--tall">
+                        <img src="images/scheduled-phone-left.webp?v=20261230e" width="1945" height="4096" loading="lazy" alt="A Recipient chatting with a delivered AI LifeWink in Received LifeWinks">
+                    </figure>
+                    <div class="sb-arrive-text">
+                        <h3 class="sb-arrive-title" id="c2-title">Your Recipients Interact With Your <span class="sb-nowrap">Two-Way</span> AI LifeWinks</h3>
+                        <p class="sb-arrive-desc">Your Recipients can interact with your delivered AI LifeWinks via <span class="sb-nowrap">two-way</span> Chat and Voice conversations as much and as often as they would like.</p>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Section 3: Roles - REMOVED -->
-
-
-    <!-- Section 4: Final CTA - Desktop Bleed with Overlay Devices -->
-    <section class="hiw-final-cta" style="display: none;">
-        <!-- Text row inside container — hidden for now, may re-enable later -->
-        <div class="container">
-            <div class="hiw-final-cta-text">
-                <h2 class="hiw-final-title">Turn your love into LifeWinks Today</h2>
-                <p class="hiw-final-subtitle">Authentically capture and share your love by creating multimedia Classic LifeWinks and building authentic Chat and Voice AI LifeWinks.</p>
-                <a href="download.html" class="hiw-final-btn">
-                    Try LifeWink for Free
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <!-- Device showcase — hidden for now, images moved to hero -->
-        <div class="hiw-device-showcase" style="display: none;">
-            <div class="hiw-showcase-desktop">
-                <img src="images/cta-desktop.png" alt="LifeWink on Desktop">
-            </div>
-            <div class="hiw-showcase-phone">
-                <img src="images/cta-phone.png" alt="LifeWink on Phone">
-            </div>
-            <div class="hiw-showcase-tablet">
-                <img src="images/cta-tablet.png" alt="LifeWink on Tablet">
-            </div>
-        </div>
-    </section>
-
+    </main>
     <!-- CTA + Footer Wrapper -->
     <div class="cta-footer-wrapper">
         <!-- CTA Section -->
@@ -215,9 +228,9 @@
             <div class="container">
                 <div class="cta-content fade-in-up">
                     <h2 class="cta-title">LifeWink carries forth the greatest gift we have in life – to love and to be loved.</h2>
-                    <p class="cta-subtitle">To Love is to create a LifeWink. To be Loved is to receive a LifeWink.</p>
+                    <p class="cta-subtitle">To Love is to create a LifeWink.<br>To be Loved is to receive a LifeWink.</p>
                     <a href="download.html" class="btn cta-btn">
-                        Try LifeWink for Free
+                        Experience LifeWink for Free
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -232,7 +245,7 @@
                 <div class="footer-main">
                     <div class="footer-col footer-col-logo">
                         <a href="index.html" class="footer-logo">
-                            <img src="images/logo-white.png" alt="LifeWink">
+                            <img src="images/logo-white.png?v=20261217" alt="LifeWink" width="477" height="105">
                         </a>
                         <div class="footer-follow-contact-row">
                         <div class="footer-follow-group">
@@ -263,93 +276,33 @@
                         <nav class="footer-nav">
                             <a href="index.html">Home</a>
                             <a href="how-it-works.html">How it Works</a>
-                            <a href="subscriptions.html">Subscriptions</a>
                             <a href="faqs.html">FAQs</a>
                             <a href="our-story.html">Our Story</a>
                         </nav>
                     </div>
                     <div class="footer-col footer-col-download">
-                        <h4 class="footer-col-title">LifeWink is Free to download or use in any browser.</h4>
+                        <h4 class="footer-col-title">LifeWink is free to download or use in any browser.</h4>
                         <div class="footer-badges">
                             <a href="https://apps.apple.com/us/app/lifewink/id6740339218" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/app-store.png" alt="Download on the App Store">
+                                <img src="images/badges/app-store.png?v=20261217" alt="Download on the App Store" width="1085" height="315">
                             </a>
                             <a href="https://play.google.com/store/apps/details?id=com.lifewink.mobileapp" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/google-play.png" alt="Get it on Google Play">
+                                <img src="images/badges/google-play.png?v=20261217" alt="Get it on Google Play" width="1085" height="315">
                             </a>
                             <a href="https://www.lifewink.com/" target="_blank" rel="noopener noreferrer" class="footer-badge">
-                                <img src="images/badges/web-app.png" alt="Use Web App">
+                                <img src="images/badges/web-app.png?v=20261217" alt="Use Web App" width="1027" height="284">
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
-                    <p class="footer-watermark">Share Your Love</p>
+                    <p class="footer-watermark">Turn Your Love into LifeWinks</p>
                 </div>
             </div>
         </footer>
     </div>
 
-    <script>
-// YouTube Video Player with Modal Lightbox
-(function() {
-    function initHiwVideoPlayer() {
-        var player = document.getElementById('hiwVideoPlayer');
-        var overlay = document.getElementById('hiwVideoOverlay');
-        if (!player || !overlay) return;
-
-        var youtubeId = player.getAttribute('data-youtube-id');
-        if (!youtubeId) return;
-
-        var backdrop = document.createElement('div');
-        backdrop.className = 'video-modal-backdrop';
-        var container = document.createElement('div');
-        container.className = 'video-modal-container';
-        var closeBtn = document.createElement('button');
-        closeBtn.className = 'video-modal-close';
-        closeBtn.innerHTML = '&#10005;';
-        closeBtn.setAttribute('aria-label', 'Close video');
-        container.appendChild(closeBtn);
-        backdrop.appendChild(container);
-        document.body.appendChild(backdrop);
-
-        var iframe = null;
-
-        function openModal() {
-            iframe = document.createElement('iframe');
-            iframe.src = 'https://www.youtube.com/embed/' + youtubeId + '?autoplay=1&rel=0&modestbranding=1';
-            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-            iframe.setAttribute('allowfullscreen', '');
-            iframe.setAttribute('title', 'How LifeWink works');
-            container.appendChild(iframe);
-            backdrop.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            backdrop.classList.remove('active');
-            document.body.style.overflow = '';
-            if (iframe) {
-                iframe.remove();
-                iframe = null;
-            }
-        }
-
-        overlay.addEventListener('click', openModal);
-        closeBtn.addEventListener('click', closeModal);
-        backdrop.addEventListener('click', function(e) {
-            if (e.target === backdrop) closeModal();
-        });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && backdrop.classList.contains('active')) closeModal();
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-        initHiwVideoPlayer();
-    });
-})();
-</script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261230b"></script>
+    <script src="js/how-it-works.js?v=20261217d"></script>
 </body>
 </html>

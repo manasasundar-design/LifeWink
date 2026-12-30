@@ -59,20 +59,29 @@ function initMobileMenu() {
     const mobileMenu = document.getElementById('mobileMenu');
 
     if (mobileMenuBtn && mobileMenu) {
+        const setMenu = (open) => {
+            mobileMenuBtn.classList.toggle('active', open);
+            mobileMenu.classList.toggle('active', open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            document.body.style.overflow = open ? 'hidden' : '';
+        };
+
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenuBtn.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            setMenu(!mobileMenu.classList.contains('active'));
+        });
+
+        // Escape closes the menu and returns focus to the button
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                setMenu(false);
+                mobileMenuBtn.focus();
+            }
         });
 
         // Close menu when clicking a link
         const mobileLinks = mobileMenu.querySelectorAll('a');
         mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenuBtn.classList.remove('active');
-                mobileMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            });
+            link.addEventListener('click', () => setMenu(false));
         });
     }
 }
@@ -109,11 +118,45 @@ function initScrollAnimations() {
         observer.observe(el);
     });
 
+    // Home trust section: each group reveals on its own
+    initTrustGroupReveal();
+
     // Word-by-word scroll reveal for what-is section
     initWordReveal();
 
     // Classic Bento Cards Scroll Animation
     initBentoCardAnimations();
+}
+
+/* ========================================
+   Trust Group Reveal (Home)
+   Each .trust-group fades up once as it enters the screen: the left
+   column first, then its tick-list items in a quick stagger. Content is
+   only hidden once this runs (.trust-reveal on .trust-cols), so it stays
+   visible if JS fails or the browser has no IntersectionObserver.
+   ======================================== */
+function initTrustGroupReveal() {
+    const cols = document.querySelector('body.home .trust-cols');
+    if (!cols || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const groups = cols.querySelectorAll('.trust-group');
+    groups.forEach(group => {
+        group.querySelectorAll('.trust-list li').forEach((li, i) => {
+            li.style.setProperty('--trust-i', i);
+        });
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+        });
+    }, { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+
+    cols.classList.add('trust-reveal');
+    groups.forEach(group => observer.observe(group));
 }
 
 /* ========================================
@@ -655,6 +698,8 @@ function initScrollToTop() {
     const scrollBtn = document.createElement('button');
     scrollBtn.innerHTML = '↑';
     scrollBtn.className = 'scroll-to-top';
+    scrollBtn.type = 'button';
+    scrollBtn.setAttribute('aria-label', 'Back to top');
     scrollBtn.style.cssText = `
         position: fixed;
         bottom: 30px;
@@ -1057,6 +1102,13 @@ function initSplashIntro(splashEl) {
         }, SPLASH_INTERVAL);
     }
 
+    // Visitors who ask for reduced motion go straight to the homepage
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('fonts-loaded');
+        revealHero();
+        return;
+    }
+
     const fontsReady = (document.fonts && document.fonts.ready)
         ? document.fonts.ready
         : Promise.resolve();
@@ -1070,9 +1122,9 @@ function initSplashIntro(splashEl) {
 
 
 /* ----------------------------------------
-   Hero Floating Particles
-   Creates soft glowing dots that drift
-   upward through the hero gradient.
+   Hero Cursor Sparkles
+   Small sparkles that follow the mouse.
+   The background itself stays still.
    ---------------------------------------- */
 function initHeroParticles() {
     const container = document.querySelector('.hero-particles');
@@ -1082,42 +1134,7 @@ function initHeroParticles() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const heroSection = container.closest('section') || container.parentElement;
-    const PARTICLE_COUNT = window.innerWidth < 768 ? 10 : 25;
-    let particlesStarted = false;
     let sparkleThrottle = 0;
-
-    function createParticle() {
-        const particle = document.createElement('div');
-        particle.classList.add('hero-particle');
-
-        // Random properties — subtle and soft
-        const size = Math.random() * 4 + 2; // 2-6px
-        const startX = Math.random() * 100; // % from left
-        const startY = 80 + Math.random() * 20; // Start from bottom 20%
-        const duration = Math.random() * 6 + 6; // 6-12s
-        const delay = Math.random() * 2; // 0-2s stagger (appear fast)
-        const driftX = (Math.random() - 0.5) * 80; // Horizontal drift
-
-        particle.style.cssText = `
-            width: ${size}px;
-            height: ${size}px;
-            left: ${startX}%;
-            top: ${startY}%;
-            --drift-x: ${driftX}px;
-            animation-duration: ${duration}s;
-            animation-delay: ${delay}s;
-            opacity: 0;
-        `;
-
-        container.appendChild(particle);
-
-        // Remove and recreate after animation completes
-        const totalTime = (duration + delay) * 1000;
-        setTimeout(() => {
-            particle.remove();
-            createParticle(); // Recycle
-        }, totalTime);
-    }
 
     function createSparkle(x, y) {
         const sparkle = document.createElement('div');
@@ -1141,21 +1158,7 @@ function initHeroParticles() {
         setTimeout(() => sparkle.remove(), 1500);
     }
 
-    function startParticles() {
-        if (particlesStarted) return;
-        particlesStarted = true;
-
-        // Create initial batch immediately
-        for (let i = 0; i < PARTICLE_COUNT; i++) {
-            createParticle();
-        }
-    }
-
-    // Trigger on first mouse movement anywhere on the hero
     heroSection.addEventListener('mousemove', function(e) {
-        // Start ambient particles on first movement
-        startParticles();
-
         // Spawn cursor sparkles (throttled)
         const now = Date.now();
         if (now - sparkleThrottle > 80) { // Max ~12 sparkles/sec
@@ -1163,9 +1166,4 @@ function initHeroParticles() {
             createSparkle(e.clientX, e.clientY);
         }
     });
-
-    // Also trigger on touch for mobile
-    heroSection.addEventListener('touchstart', function() {
-        startParticles();
-    }, { once: true });
 }
